@@ -4,10 +4,10 @@ A single-page website for the Western Energy and Resource Club at Western Univer
 Plain HTML, CSS and JavaScript — no build step, no dependencies to install.
 
 ```
-WERC-website/
+WERC_Website/
 ├── index.html          all page content lives here
 ├── css/styles.css      all styling, organised in numbered sections
-├── js/main.js          nav, theme toggle, filters, animations
+├── js/main.js          theme, navigation, scroll effects, filters and counters
 ├── assets/
 │   ├── werc-logo.png              original logo (white background)
 │   ├── werc-logo-transparent.png  transparent background
@@ -15,7 +15,9 @@ WERC-website/
 │   ├── werc-mark.png              symbol only, no wordmark — used in the nav
 │   ├── werc-mark-light.png        symbol only, cream
 │   ├── favicon-32.png / -192 / -512
-│   └── apple-touch-icon.png
+│   ├── apple-touch-icon.png
+│   └── sponsors/                  sponsor logos
+├── CNAME               GitHub Pages custom domain
 └── README.md
 ```
 
@@ -26,7 +28,7 @@ Double-click `index.html`. That's it.
 If you'd rather use a local server (needed only if you later add fetch-based features):
 
 ```bash
-cd WERC-website
+cd WERC_Website
 python3 -m http.server 8000     # then open http://localhost:8000
 ```
 
@@ -134,7 +136,7 @@ If the link changes, search `index.html` for `hellorubric` and update all three.
 The site ships with light and dark themes. It follows the visitor's operating system
 setting until they press the toggle in the header, after which their choice is remembered
 in `localStorage`. To force one theme permanently, set it on the `<html>` tag and delete
-the toggle button:
+ the toggle button:
 
 ```html
 <html lang="en" data-theme="light"></html>
@@ -159,25 +161,17 @@ families, drop the `.woff2` files in `assets/fonts/`, and replace the Google Fon
 
 ---
 
-## Deploying — free options
+## Deploying — current setup
 
 ### GitHub Pages
 
-```bash
-cd WERC-website
-git init
-git add .
-git commit -m "Initial WERC website"
-git branch -M main
-git remote add origin https://github.com/YOUR-ORG/werc-website.git
-git push -u origin main
-```
+This repository is already configured for GitHub Pages: it publishes the `main` branch's root
+folder and uses the custom domain `westernenergyandresourceclub.ca`, recorded in `CNAME`. To
+publish site changes, commit and push them to `main`; GitHub Pages deploys automatically. There
+is no build command or dependency installation. Check **Settings → Pages** for deployment status.
 
-Then in the repo: **Settings → Pages → Source: `main` / root**. Live in about a minute at
-`https://YOUR-ORG.github.io/werc-website/`.
-
-Handing the repo to next year's exec means transferring the repo — worth putting it under a
-club GitHub organisation rather than a personal account.
+HTTPS enforcement is currently off for the custom domain. Once its DNS and certificate are ready,
+review **Settings → Pages** and enable **Enforce HTTPS**.
 
 **After changing `styles.css` or `main.js`**, update the `?v=` date on their links near the
 top and bottom of `index.html` (for example `css/styles.css?v=2026-11-22`). GitHub Pages
@@ -186,15 +180,16 @@ see the new page with the old styles.
 
 ### Netlify or Cloudflare Pages
 
-Drag the `WERC-website` folder onto [app.netlify.com/drop](https://app.netlify.com/drop).
-No account needed to preview, free account to keep the URL. Both support a custom domain
-and HTTPS at no cost.
+For an alternate preview or deployment, connect this repository or drag its `WERC_Website` folder
+to [app.netlify.com/drop](https://app.netlify.com/drop). No build command is required. Both support
+a custom domain and HTTPS; follow the host's setup instructions if moving away from GitHub Pages.
 
-### A custom domain
+### Custom domain
 
-Once deployed, add a domain like `werc-uwo.ca` (about $15/year) in the host's dashboard.
-Check with the USC first — some clubs get a `uwo.ca` subdomain or hosting through the
-university, which is more durable across exec turnovers than a domain on someone's card.
+The current domain is `westernenergyandresourceclub.ca`. If the domain changes, update the
+`CNAME` file and the custom-domain setting under **Settings → Pages**, then update the domain's
+DNS records to match GitHub's current instructions. Confirm domain ownership with the club before
+changing DNS or transferring the domain.
 
 ---
 
